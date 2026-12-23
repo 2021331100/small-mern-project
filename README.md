@@ -41,46 +41,47 @@ small-mern-project/
 - ImageKit private API key
 
 ## Environment Variables
-Create a `.env` file in `backend/` and configure:
+Copy the example files and fill in your own values. Never commit the copies.
 
-```env
-MongodbURI=your_mongodb_connection_string
-IMAGEKITPRIVATEKEY=your_imagekit_private_key
+```bash
+cp backend/.env.example backend/.env
+cp frontend/note-project/.env.example frontend/note-project/.env
 ```
 
-Keep secrets private. Do not commit your real keys or connection string.
+| Variable | Where | Purpose |
+| --- | --- | --- |
+| `MongodbURI` | backend | MongoDB connection string |
+| `IMAGEKITPRIVATEKEY` | backend | ImageKit private key |
+| `CORS_ORIGIN` | backend | Address of the deployed frontend (comma-separated for several) |
+| `TRUST_PROXY_HOPS` | backend | Set to `1` behind a hosting proxy |
+| `VITE_API_URL` | frontend | Address of the deployed backend; read when the site is built |
 
 ## Run Locally
-Open two terminals from the repository root.
-
-### 1. Start the backend
 ```bash
+# Terminal 1: API on http://localhost:3000
 cd backend
 npm install
 npm start
-``
-The API listens on port `3000`.
 
-### 2. Start the frontend
-```bash
+# Terminal 2: site on http://localhost:5173
 cd frontend/note-project
 npm install
 npm run dev
-``
-Open the local URL printed by Vite. The frontend needs to send requests to the backend at `http://localhost:3000`; check the API URLs in the frontend code if requests fail.
+```
+
+Run the API tests with `cd backend && npm test`. They use a temporary in-memory database and a fake image store.
 
 ## API Routes
 | Method | Route | Purpose |
 | --- | --- | --- |
 | GET | `/` | API welcome message |
-| GET | `/posts` | Retrieve posts |
-| POST | `/create-post` | Create a post using multipart form data with an `image` file and `caption` |
+| GET | `/health` | 200 when the database is connected, otherwise 503 |
+| GET | `/posts?page=1` | 20 posts per page, newest first, with `hasMore` |
+| POST | `/create-post` | Multipart form with `image` (JPEG, PNG, GIF or WebP, up to 4 MB) and `caption` (up to 500 characters) |
 
-## Development Notes
-- The backend uses Mongoose to connect to MongoDB.
-- Post records currently contain an image URL and caption.
-- Configure CORS and environment variables appropriately before deployment.
-- Add validation and error handling for missing files, failed uploads, and database errors before production use.
+## Deployment Notes
+- Set `CORS_ORIGIN` on the backend and `VITE_API_URL` on the frontend, then redeploy both. Without them, the live site cannot reach the API.
+- There are no user accounts: anyone who can reach the API can post. Each address is limited to 20 posts every 15 minutes, but add sign-in or moderation before promoting the site publicly.
 
 ## License
 No explicit project license is currently documented. Add a license file if you intend to define reuse permissions.

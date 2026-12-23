@@ -15,16 +15,15 @@ html, body,#root{
     justify-content: center;
     align-items: center;
     gap: 20px;
-    height: 100%;
+    min-height: calc(100vh - 56px);
     width: 100%;
     background-color: #f5f5f5;
 }
-create-post-form{
+.create-post-form{
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    width: 50%;
+    gap: 8px;
+    width: min(480px, 92%);
     background-color: #fff;
     padding: 20px;
     border-radius: 5px;
@@ -37,7 +36,7 @@ create-post-form{
     border: 1px solid #ccc;
     border-radius: 5px;
 }
-create-post-section button{
+.create-post-section button, .load-more{
     padding: 10px 20px;
     background-color: #007bff;
     color: #fff;
@@ -116,4 +115,32 @@ create-post-section button{
     padding: 0.75rem 1rem;
     font-size: 0.9rem;
   }
+}
+
+.site-header{
+    height: 56px;
+    display: flex;
+    align-items: center;
+    padding: 0 1rem;
+    background-color: #fff;
+    border-bottom: 1px solid #e1e8ed;
+}
+.site-header nav{
+    display: flex;
+    gap: 1.25rem;
+}
+.site-header a{
+    color: #44494f;
+    text-decoration: none;
+}
+.site-header a.active{
+    color: #0056b3;
+    font-weight: 600;
+}
+button:disabled{
+    opacity: 0.6;
+    cursor: wait;
+}
+.form-error{
+    color: #b00020;
 }
